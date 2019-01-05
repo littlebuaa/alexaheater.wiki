@@ -4,6 +4,26 @@ useful links:
 [Flask Ask Doc](https://media.readthedocs.org/pdf/flask-ask/latest/flask-ask.pdf)
 # 二 Apache2 local server hosting
 
+```
+<VirtualHost *>
+    ServerName localhost:5000
+
+    WSGIDaemonProcess heater_control user=webdemo group=www-data threads=5
+    WSGIScriptAlias / /home/webdemo/alexa/heater_control.wsgi
+
+    <Directory /home/webdemo/alexa>
+        WSGIProcessGroup heater_control
+        WSGIApplicationGroup %{GLOBAL}
+        #Order deny,allow
+        #Allow from all
+	Require all granted
+    </Directory>
+</VirtualHost>
+```
+
+
+
+
 
 # 三 Pagekite tunnel to a `https:` endpoint
 
