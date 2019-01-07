@@ -36,7 +36,12 @@ Use `service supervisor stop` and `service supervisor start` start or end the se
 
 Configuration file is stored at `/etc/supervisor/conf.d/`**`YOURAPP`**`.conf`
 ```
-example of this config
+[program:pagekite]
+command=/home/webdemo/tunneling/pagekite.py
+stdout_logfile=/home/webdemo/tunneling/out.log
+stderr_logfile=/home/webdemo/tunneling/err.log
+user=webdemo
+environment=HOME="/home/webdemo",USER="webdemo"
 ```
 `supervisorctl` is a command line interface to manage different applications
 
